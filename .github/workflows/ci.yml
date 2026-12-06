@@ -1,0 +1,29 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-browser.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_smoke.py
+      - run: docker build -t touchline-ci .
+      - name: Check container health
+        run: |
+          docker run --rm --name touchline-ci -d -p 18000:8000 touchline-ci
+          trap 'docker logs touchline-ci || true; docker stop touchline-ci || true' EXIT
+          curl --fail --silent --show-error --retry 12 --retry-connrefused --retry-delay 2 http://localhost:18000/healthz

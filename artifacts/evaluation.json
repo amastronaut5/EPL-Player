@@ -1,0 +1,740 @@
+{
+  "version": "1.0-6d2f9746",
+  "dataset_sha256": "6d2f97468b94851120b06b96b1229b335332766bb4cb74fb7a0336841f38db66",
+  "seed": 42,
+  "champion": "Support vector regression",
+  "rows": 461,
+  "clubs": 20,
+  "date": "2017-07-20",
+  "split": {
+    "train": 276,
+    "calibration": 92,
+    "test": 93
+  },
+  "folds": 5,
+  "scores": [
+    {
+      "name": "Support vector regression",
+      "cv_mae": 3.708603992509451,
+      "cv_std": 0.6000562026249125,
+      "configs": 24,
+      "params": {
+        "C": 100,
+        "epsilon": 1,
+        "gamma": 0.025
+      }
+    },
+    {
+      "name": "Genetic weighted kNN",
+      "cv_mae": 3.871799912686096,
+      "cv_std": null,
+      "configs": 728,
+      "params": {
+        "k": 11,
+        "weighting": "distance"
+      }
+    },
+    {
+      "name": "Gradient boosting",
+      "cv_mae": 3.966669999732942,
+      "cv_std": 0.3715705267481823,
+      "configs": 24,
+      "params": {
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_samples_leaf": 4,
+        "n_estimators": 225
+      }
+    },
+    {
+      "name": "k-nearest neighbors",
+      "cv_mae": 4.117176988900334,
+      "cv_std": 0.7089794437460903,
+      "configs": 12,
+      "params": {
+        "k": 11,
+        "weighting": "distance"
+      }
+    },
+    {
+      "name": "Random forest",
+      "cv_mae": 4.136947126623377,
+      "cv_std": 0.3719045745823841,
+      "configs": 18,
+      "params": {
+        "max_depth": null,
+        "max_features": 0.6,
+        "min_samples_leaf": 1
+      }
+    },
+    {
+      "name": "Ridge",
+      "cv_mae": 4.303153611942212,
+      "cv_std": 0.7313394760649713,
+      "configs": 5,
+      "params": {
+        "alpha": 20
+      }
+    },
+    {
+      "name": "Lasso",
+      "cv_mae": 4.319856314818852,
+      "cv_std": 0.7729214243270311,
+      "configs": 5,
+      "params": {
+        "alpha": 0.15
+      }
+    },
+    {
+      "name": "Linear regression",
+      "cv_mae": 4.448100971276849,
+      "cv_std": 0.8154586917882882,
+      "configs": 1,
+      "params": {}
+    },
+    {
+      "name": "Decision tree",
+      "cv_mae": 4.622719153267367,
+      "cv_std": 0.6523761616169147,
+      "configs": 16,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 5
+      }
+    },
+    {
+      "name": "Median baseline",
+      "cv_mae": 9.033155844155845,
+      "cv_std": 1.5645603439928228,
+      "configs": 1,
+      "params": {}
+    }
+  ],
+  "test": {
+    "mae": 2.4609374953199583,
+    "rmse": 3.591214015811536,
+    "r2": 0.878055922564681,
+    "coverage": 0.9354838709677419,
+    "covered": 87,
+    "radius": 7.867374139477047,
+    "target_coverage": 0.9,
+    "mean_interval_width": 13.268238957656004
+  },
+  "test_baseline": {
+    "mae": 6.384408602150538,
+    "rmse": 10.413461872597557,
+    "r2": -0.025341180550915166
+  },
+  "test_knn": {
+    "mae": 3.1289156072674054,
+    "rmse": 4.444152218995547,
+    "r2": 0.8132519871709025
+  },
+  "test_ga_knn": {
+    "mae": 3.012443575461158,
+    "rmse": 3.983119948962784,
+    "r2": 0.8499883776660284
+  },
+  "test_points": [
+    {
+      "actual": 65.0,
+      "estimate": 55.787282350790576
+    },
+    {
+      "actual": 10.0,
+      "estimate": 6.772833545015164
+    },
+    {
+      "actual": 0.5,
+      "estimate": 1.7240185574150964
+    },
+    {
+      "actual": 1.5,
+      "estimate": 0.0
+    },
+    {
+      "actual": 2.0,
+      "estimate": 3.8745631252898995
+    },
+    {
+      "actual": 45.0,
+      "estimate": 54.56072084170745
+    },
+    {
+      "actual": 5.5,
+      "estimate": 3.1982624907984025
+    },
+    {
+      "actual": 11.0,
+      "estimate": 10.217152458036768
+    },
+    {
+      "actual": 6.0,
+      "estimate": 4.313333533885828
+    },
+    {
+      "actual": 5.0,
+      "estimate": 8.043418544291445
+    },
+    {
+      "actual": 0.5,
+      "estimate": 0.6845315927474509
+    },
+    {
+      "actual": 0.5,
+      "estimate": 0.39452081547181805
+    },
+    {
+      "actual": 1.5,
+      "estimate": 0.921675328567229
+    },
+    {
+      "actual": 0.5,
+      "estimate": 1.2912898813163487
+    },
+    {
+      "actual": 2.5,
+      "estimate": 3.2730972664334708
+    },
+    {
+      "actual": 4.0,
+      "estimate": 3.2833255464910245
+    },
+    {
+      "actual": 4.5,
+      "estimate": 8.58054576050478
+    },
+    {
+      "actual": 6.0,
+      "estimate": 3.5761977819236996
+    },
+    {
+      "actual": 0.75,
+      "estimate": 0.6624468798223866
+    },
+    {
+      "actual": 1.0,
+      "estimate": 0.5867253790284259
+    },
+    {
+      "actual": 8.0,
+      "estimate": 7.915502887684813
+    },
+    {
+      "actual": 3.5,
+      "estimate": 2.990910013367472
+    },
+    {
+      "actual": 6.0,
+      "estimate": 9.527698827420512
+    },
+    {
+      "actual": 4.0,
+      "estimate": 5.426948552515302
+    },
+    {
+      "actual": 6.0,
+      "estimate": 4.817753671499798
+    },
+    {
+      "actual": 5.0,
+      "estimate": 5.201026892096198
+    },
+    {
+      "actual": 15.0,
+      "estimate": 10.55266860512042
+    },
+    {
+      "actual": 0.25,
+      "estimate": 0.0
+    },
+    {
+      "actual": 6.0,
+      "estimate": 7.018827463380024
+    },
+    {
+      "actual": 12.0,
+      "estimate": 7.995300255501949
+    },
+    {
+      "actual": 5.0,
+      "estimate": 5.043955431593705
+    },
+    {
+      "actual": 7.0,
+      "estimate": 9.309759985279062
+    },
+    {
+      "actual": 7.0,
+      "estimate": 8.255600265669731
+    },
+    {
+      "actual": 5.0,
+      "estimate": 11.559380322780125
+    },
+    {
+      "actual": 2.5,
+      "estimate": 2.99759100083833
+    },
+    {
+      "actual": 10.0,
+      "estimate": 13.879663832843438
+    },
+    {
+      "actual": 15.0,
+      "estimate": 8.41834567505109
+    },
+    {
+      "actual": 7.5,
+      "estimate": 6.317297020491242
+    },
+    {
+      "actual": 7.0,
+      "estimate": 15.697879485463321
+    },
+    {
+      "actual": 7.0,
+      "estimate": 7.009029876725325
+    },
+    {
+      "actual": 10.0,
+      "estimate": 13.739633379841155
+    },
+    {
+      "actual": 2.0,
+      "estimate": 1.4515648892611885
+    },
+    {
+      "actual": 3.5,
+      "estimate": 6.44098916436818
+    },
+    {
+      "actual": 4.0,
+      "estimate": 2.3346320083270236
+    },
+    {
+      "actual": 15.0,
+      "estimate": 12.314735656234337
+    },
+    {
+      "actual": 1.0,
+      "estimate": 0.9117714605391605
+    },
+    {
+      "actual": 16.0,
+      "estimate": 25.04396170261585
+    },
+    {
+      "actual": 8.0,
+      "estimate": 6.949821083172143
+    },
+    {
+      "actual": 6.0,
+      "estimate": 2.4505961365571842
+    },
+    {
+      "actual": 3.0,
+      "estimate": 3.9585705182323103
+    },
+    {
+      "actual": 25.0,
+      "estimate": 10.919688119203915
+    },
+    {
+      "actual": 10.0,
+      "estimate": 4.239687939387512
+    },
+    {
+      "actual": 2.0,
+      "estimate": 2.724988862104343
+    },
+    {
+      "actual": 3.0,
+      "estimate": 3.7292655078514407
+    },
+    {
+      "actual": 5.0,
+      "estimate": 4.649029182546858
+    },
+    {
+      "actual": 7.0,
+      "estimate": 8.336687028020638
+    },
+    {
+      "actual": 5.0,
+      "estimate": 6.041517970141545
+    },
+    {
+      "actual": 25.0,
+      "estimate": 23.332271997390624
+    },
+    {
+      "actual": 25.0,
+      "estimate": 24.02952931241187
+    },
+    {
+      "actual": 5.0,
+      "estimate": 9.82824156239565
+    },
+    {
+      "actual": 24.0,
+      "estimate": 24.707213216536434
+    },
+    {
+      "actual": 15.0,
+      "estimate": 16.134236103550027
+    },
+    {
+      "actual": 12.0,
+      "estimate": 15.613628850551056
+    },
+    {
+      "actual": 3.5,
+      "estimate": 2.3800280709244
+    },
+    {
+      "actual": 5.0,
+      "estimate": 3.3542616956054765
+    },
+    {
+      "actual": 15.0,
+      "estimate": 17.176464955634476
+    },
+    {
+      "actual": 1.5,
+      "estimate": 8.391901521315038
+    },
+    {
+      "actual": 4.0,
+      "estimate": 5.348558557001073
+    },
+    {
+      "actual": 3.5,
+      "estimate": 11.41726707442162
+    },
+    {
+      "actual": 35.0,
+      "estimate": 32.71153662510511
+    },
+    {
+      "actual": 9.0,
+      "estimate": 13.097241073607155
+    },
+    {
+      "actual": 6.0,
+      "estimate": 12.63061957048237
+    },
+    {
+      "actual": 12.0,
+      "estimate": 12.827444624091545
+    },
+    {
+      "actual": 3.5,
+      "estimate": 1.509620640990935
+    },
+    {
+      "actual": 0.25,
+      "estimate": 0.9683304876833851
+    },
+    {
+      "actual": 5.5,
+      "estimate": 5.366394132913516
+    },
+    {
+      "actual": 8.0,
+      "estimate": 7.293375380551485
+    },
+    {
+      "actual": 3.0,
+      "estimate": 3.4641724254194806
+    },
+    {
+      "actual": 0.5,
+      "estimate": 3.013380954322077
+    },
+    {
+      "actual": 10.0,
+      "estimate": 9.782988031192122
+    },
+    {
+      "actual": 4.0,
+      "estimate": 2.3167367588665506
+    },
+    {
+      "actual": 7.0,
+      "estimate": 8.350489009847042
+    },
+    {
+      "actual": 9.0,
+      "estimate": 5.323044611574677
+    },
+    {
+      "actual": 30.0,
+      "estimate": 30.62276982076661
+    },
+    {
+      "actual": 25.0,
+      "estimate": 21.44893839764156
+    },
+    {
+      "actual": 28.0,
+      "estimate": 20.8428706552879
+    },
+    {
+      "actual": 13.0,
+      "estimate": 17.152053398666215
+    },
+    {
+      "actual": 1.5,
+      "estimate": 0.3718327209994179
+    },
+    {
+      "actual": 0.5,
+      "estimate": 0.0928619741741521
+    },
+    {
+      "actual": 13.0,
+      "estimate": 10.98339935901696
+    },
+    {
+      "actual": 5.0,
+      "estimate": 3.785519452377404
+    },
+    {
+      "actual": 30.0,
+      "estimate": 32.02213297745277
+    },
+    {
+      "actual": 15.0,
+      "estimate": 17.74414977232721
+    }
+  ],
+  "by_role": [
+    {
+      "role": "Defender",
+      "n": 22,
+      "mae": 2.7621555916443894,
+      "coverage": 0.8636363636363636
+    },
+    {
+      "role": "Forward",
+      "n": 34,
+      "mae": 2.284381068053174,
+      "coverage": 0.9411764705882353
+    },
+    {
+      "role": "Goalkeeper",
+      "n": 7,
+      "mae": 1.431576562703783,
+      "coverage": 1.0
+    },
+    {
+      "role": "Midfielder",
+      "n": 30,
+      "mae": 2.6803257265281717,
+      "coverage": 0.9666666666666667
+    }
+  ],
+  "ga": {
+    "weights": {
+      "age": 2.8148974228575545,
+      "page_views": 0.7859818555094454,
+      "fpl_value": 0.4665842844996742,
+      "fpl_sel": 0.5434571374826432,
+      "fpl_points": 0.5215385983987539,
+      "role": 0.045420928635865804,
+      "club_tier": 1.6535843230095575,
+      "arrival": 1.1685354496065052
+    },
+    "trace": [
+      {
+        "generation": 0,
+        "best_mae": 4.117176988900334,
+        "median_mae": 4.686220495876032,
+        "diversity": 1.3090419653912488
+      },
+      {
+        "generation": 1,
+        "best_mae": 4.117176988900334,
+        "median_mae": 4.36613281809197,
+        "diversity": 1.2033763604733927
+      },
+      {
+        "generation": 2,
+        "best_mae": 4.117176988900334,
+        "median_mae": 4.2732139550254065,
+        "diversity": 1.1631005140119122
+      },
+      {
+        "generation": 3,
+        "best_mae": 4.050604145452099,
+        "median_mae": 4.2602782348190695,
+        "diversity": 0.9977381907245116
+      },
+      {
+        "generation": 4,
+        "best_mae": 4.050604145452099,
+        "median_mae": 4.2310979945662694,
+        "diversity": 0.9086640580338752
+      },
+      {
+        "generation": 5,
+        "best_mae": 4.036928336186388,
+        "median_mae": 4.203220969761043,
+        "diversity": 0.9495616900407484
+      },
+      {
+        "generation": 6,
+        "best_mae": 4.036928336186388,
+        "median_mae": 4.114895167343109,
+        "diversity": 0.9751888394636443
+      },
+      {
+        "generation": 7,
+        "best_mae": 3.9898909890773666,
+        "median_mae": 4.14104143656559,
+        "diversity": 0.9309622529903989
+      },
+      {
+        "generation": 8,
+        "best_mae": 3.966964298085417,
+        "median_mae": 4.098589531181851,
+        "diversity": 0.8136392249602392
+      },
+      {
+        "generation": 9,
+        "best_mae": 3.8983930705542447,
+        "median_mae": 4.060311085629301,
+        "diversity": 0.857056281048674
+      },
+      {
+        "generation": 10,
+        "best_mae": 3.8983930705542447,
+        "median_mae": 4.028788161836744,
+        "diversity": 0.7539042994406095
+      },
+      {
+        "generation": 11,
+        "best_mae": 3.8983930705542447,
+        "median_mae": 4.04118328146577,
+        "diversity": 0.7400339285569905
+      },
+      {
+        "generation": 12,
+        "best_mae": 3.8983930705542447,
+        "median_mae": 4.0583011865092,
+        "diversity": 0.8182198654213083
+      },
+      {
+        "generation": 13,
+        "best_mae": 3.8983930705542447,
+        "median_mae": 4.01589287238766,
+        "diversity": 0.7129709893832652
+      },
+      {
+        "generation": 14,
+        "best_mae": 3.8983930705542447,
+        "median_mae": 3.99257700005251,
+        "diversity": 0.682245245990571
+      },
+      {
+        "generation": 15,
+        "best_mae": 3.8983930705542447,
+        "median_mae": 3.988254191554085,
+        "diversity": 0.7687050821473844
+      },
+      {
+        "generation": 16,
+        "best_mae": 3.8983930705542447,
+        "median_mae": 3.99674018134436,
+        "diversity": 0.795191550498729
+      },
+      {
+        "generation": 17,
+        "best_mae": 3.8983930705542447,
+        "median_mae": 3.98496342150996,
+        "diversity": 0.7720674728330749
+      },
+      {
+        "generation": 18,
+        "best_mae": 3.8983930705542447,
+        "median_mae": 3.998481159179363,
+        "diversity": 0.8042154290535537
+      },
+      {
+        "generation": 19,
+        "best_mae": 3.8781026702228365,
+        "median_mae": 3.989784221184784,
+        "diversity": 0.716832326261166
+      },
+      {
+        "generation": 20,
+        "best_mae": 3.871799912686096,
+        "median_mae": 3.9906208894260304,
+        "diversity": 0.7584049190012806
+      },
+      {
+        "generation": 21,
+        "best_mae": 3.871799912686096,
+        "median_mae": 3.9738659448213856,
+        "diversity": 0.6843570582251375
+      },
+      {
+        "generation": 22,
+        "best_mae": 3.871799912686096,
+        "median_mae": 3.9925722270392088,
+        "diversity": 0.7928705467988627
+      },
+      {
+        "generation": 23,
+        "best_mae": 3.871799912686096,
+        "median_mae": 3.9681211319734535,
+        "diversity": 0.7603348437357984
+      },
+      {
+        "generation": 24,
+        "best_mae": 3.871799912686096,
+        "median_mae": 3.968714909191271,
+        "diversity": 0.77052200710566
+      },
+      {
+        "generation": 25,
+        "best_mae": 3.871799912686096,
+        "median_mae": 4.024431769153537,
+        "diversity": 0.8985090907573605
+      }
+    ],
+    "population": 28,
+    "immigrants": 5,
+    "generations": 25
+  },
+  "training_ranges": {
+    "age": [
+      17.0,
+      36.0
+    ],
+    "page_views": [
+      3.0,
+      7664.0
+    ],
+    "fpl_value": [
+      4.0,
+      12.5
+    ],
+    "fpl_sel": [
+      0.0,
+      45.0
+    ],
+    "fpl_points": [
+      0.0,
+      224.0
+    ]
+  },
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  }
+}

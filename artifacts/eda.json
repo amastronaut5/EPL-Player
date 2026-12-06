@@ -1,0 +1,24 @@
+{
+  "development_rows": 276,
+  "median_value": 7.5,
+  "mean_value": 12.144021739130435,
+  "value_skew": 1.9932004538666905,
+  "top_correlations": {
+    "Age": -0.180030853683919,
+    "Views": 0.7726603209424959,
+    "FPL price": 0.7907435055046468,
+    "FPL own.": 0.5179824334163133,
+    "FPL pts": 0.6175058200491143
+  },
+  "role_medians": {
+    "Defender": 5.0,
+    "Forward": 10.0,
+    "Goalkeeper": 4.0,
+    "Midfielder": 8.0
+  },
+  "club_tier_medians": {
+    "Big Six": 22.0,
+    "Other club": 5.0
+  },
+  "raw_region_missing": 1
+}

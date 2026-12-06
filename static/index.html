@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f2">
+  <meta name="description" content="A historical Premier League player valuation workbench.">
+  <title>Touchline | Player Valuation</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" type="module"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#valuation"><span class="pitch" aria-hidden="true"><i></i></span><span>touchline<small>SCOUTING STUDIO</small></span></a>
+    <nav aria-label="Workspace">
+      <a href="#valuation" data-route="valuation"><span class="nav-icon" aria-hidden="true">◇</span>Valuation desk</a>
+      <a href="#players" data-route="players"><span class="nav-icon" aria-hidden="true">▤</span>Player database</a>
+      <a href="#compare" data-route="compare"><span class="nav-icon" aria-hidden="true">⇄</span>Compare <span id="nav-count" class="nav-count"></span></a>
+      <a href="#model" data-route="model"><span class="nav-icon" aria-hidden="true">⌁</span>Model lab</a>
+    </nav>
+    <div class="sidebar-foot">
+      <a href="/docs"><span aria-hidden="true">→</span> API reference</a>
+      <div class="dataset"><span></span><div><strong>EPL archive</strong><small>July 2017 snapshot</small></div></div>
+    </div>
+  </aside>
+  <main id="main">
+    <header class="topbar"><div><span class="crumb">Workspace</span><span class="slash">/</span><span id="page-title">Valuation desk</span></div><a href="/docs" class="header-link">API docs <span aria-hidden="true">→</span></a></header>
+    <div class="content">
+      <p class="message error" id="site-error" role="alert" hidden></p>
+      <section id="valuation" class="view">
+        <header class="hero">
+          <div class="hero-content">
+            <p class="eyebrow"><span></span> PREMIER LEAGUE <b>·</b> 2017/18 ARCHIVE</p>
+            <h1>Player valuation</h1>
+            <p>Estimate historical market value, test a player scenario, and find comparable profiles.</p>
+          </div>
+        </header>
+        <section class="stats" aria-label="Dataset and model overview">
+          <article><span class="stat-label">Player profiles</span><strong id="stat-players">—</strong><span>Historical snapshot</span></article>
+          <article><span class="stat-label">Clubs represented</span><strong id="stat-clubs">—</strong><span>Premier League</span></article>
+          <article><span class="stat-label">Holdout MAE</span><strong id="stat-mae">—</strong><span id="stat-test">Separate test split</span></article>
+          <article><span class="stat-label">Serving model</span><strong id="stat-model" class="stat-model">—</strong><a href="#model">View model lab →</a></article>
+        </section>
+
+        <div class="desk">
+          <section class="card profile-panel">
+            <header class="panel-heading"><p class="overline">VALUATION INPUTS</p><h2>Player profile</h2></header>
+            <div class="profile-controls">
+              <label for="load-player">Load a historical profile</label>
+              <select id="load-player" disabled><option>Loading player profiles…</option></select>
+              <div id="profile-info" class="profile-info"></div>
+            </div>
+            <form id="estimate-form">
+              <div class="form-grid">
+                <label>Age <input name="age" type="number" min="15" max="50" step="1" required></label>
+                <label>Position group <select name="role"><option>Forward</option><option>Midfielder</option><option>Defender</option><option>Goalkeeper</option></select></label>
+                <label>FPL price <input name="fpl_value" type="number" min="0" max="30" step="any" required></label>
+                <label>FPL points <input name="fpl_points" type="number" min="0" max="500" step="1" required></label>
+                <label>FPL ownership (%) <input name="fpl_sel" type="number" min="0" max="100" step="any" required></label>
+                <label>Daily Wikipedia views <input name="page_views" type="number" min="0" max="100000" step="any" required></label>
+                <label>Club tier <select name="club_tier"><option>Other club</option><option>Big Six</option></select></label>
+                <label>Signing status <select name="arrival"><option>Existing squad</option><option>Domestic signing</option><option>Foreign signing</option></select></label>
+              </div>
+              <p id="form-error" class="message error" role="alert" hidden></p>
+              <div class="form-actions"><button class="primary" id="run" disabled>Run valuation <span aria-hidden="true">→</span></button><button class="text-button" type="button" id="reset" disabled>Reset profile</button></div>
+            </form>
+          </section>
+          <section class="card result-panel" aria-label="Estimate">
+            <div class="result-top">
+              <div class="result-heading"><div><p class="overline">MODEL OUTPUT</p><h2>Estimated market value</h2></div><span class="pill" id="result-mode">Historical profile</span></div>
+              <div id="estimate-display" class="estimate-display" aria-live="polite" aria-atomic="true"><strong>—</strong><p>Loading a historical player profile…</p></div>
+              <p class="message warning" id="range-warning" hidden></p>
+              <p class="message warning" id="stale-warning" hidden>Inputs have changed. Run valuation to update the result.</p>
+            </div>
+            <div class="drivers">
+              <h3>What shaped this estimate?</h3>
+              <p id="drivers-reference" class="muted">Contribution relative to a typical training profile.</p>
+              <div id="driver-bars"></div>
+            </div>
+          </section>
+        </div>
+        <section class="card peers">
+          <div class="section-heading"><div><h2>Comparable players</h2><p>Training profiles in the same archive position group, ranked by learned feature distance.</p></div></div>
+          <div id="peer-grid" class="peer-grid"><p>Run a valuation to find comparable players.</p></div>
+        </section>
+        <p class="footnote">Market values reflect Transfermarkt’s historical estimates on 20 July 2017. FPL means Fantasy Premier League.</p>
+      </section>
+
+      <section id="players" class="view" hidden>
+        <header class="page-heading"><p class="overline">2017/18 ARCHIVE</p><h1>Player database</h1><p>Search historical profiles and shortlist up to three players for comparison.</p></header>
+        <div class="card database">
+          <div class="filter-bar">
+            <label>Search players or clubs <input id="search" type="search" maxlength="80" placeholder="e.g. Harry Kane or Tottenham"></label>
+            <label>Position <select id="role-filter"><option value="">All positions</option><option>Forward</option><option>Midfielder</option><option>Defender</option><option>Goalkeeper</option></select></label>
+            <label>Sort by <select id="sort"><option value="name">Name A–Z</option><option value="value">Highest archive value</option></select></label>
+          </div>
+          <p class="table-status muted" id="player-count" aria-live="polite"></p>
+          <div class="table-wrap"><table><thead><tr><th>Player</th><th>Club</th><th>Position</th><th>Age</th><th>Archive value</th><th><span class="sr-only">Compare</span></th></tr></thead><tbody id="player-rows"></tbody></table></div>
+          <div id="pagination" class="pagination"></div>
+        </div>
+      </section>
+      <section id="compare" class="view" hidden>
+        <header class="page-heading"><p class="overline">PLAYER SHORTLIST</p><h1>Compare players</h1><p>Compare archive values with model estimates for up to three profiles.</p></header>
+        <div class="card compare-box"><div id="compare-content" aria-live="polite"></div></div>
+      </section>
+      <section id="model" class="view" hidden>
+        <header class="page-heading"><p class="overline">EVALUATION</p><h1>Model lab</h1><p>Inspect the model selection process, held-out performance, and genetic feature weights.</p></header>
+        <div id="model-content"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
