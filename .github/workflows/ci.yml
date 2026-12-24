@@ -26,4 +26,4 @@ jobs:
         run: |
           docker run --rm --name touchline-ci -d -p 18000:8000 touchline-ci
           trap 'docker logs touchline-ci || true; docker stop touchline-ci || true' EXIT
-          curl --fail --silent --show-error --retry 12 --retry-connrefused --retry-delay 2 http://localhost:18000/healthz
+          curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 2 http://localhost:18000/healthz
