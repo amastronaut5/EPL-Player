@@ -24,6 +24,16 @@ jobs:
       - run: docker build -t touchline-ci .
       - name: Check container health
         run: |
-          docker run --rm --name touchline-ci -d -p 18000:8000 touchline-ci
-          trap 'docker logs touchline-ci || true; docker stop touchline-ci || true' EXIT
-          curl --fail --silent --show-error --retry 12 --retry-connrefused --retry-delay 2 http://localhost:18000/healthz
+          docker run --name touchline-ci -d -p 18000:8000 touchline-ci
+          for i in $(seq 1 15); do
+            if curl -sf http://127.0.0.1:18000/ >/dev/null; then
+              echo "Container is healthy"
+              docker stop touchline-ci
+              docker rm touchline-ci
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs touchline-ci
+          docker rm -f touchline-ci
+          exit 1
